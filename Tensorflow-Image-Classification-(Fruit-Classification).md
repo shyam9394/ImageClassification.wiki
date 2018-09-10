@@ -125,13 +125,14 @@ The complete neural network is now compiled. loss = categorical_crossentropy is 
 `from keras.preprocessing.image import ImageDataGenerator`
 
 `train_datagen = ImageDataGenerator(`
-      `rescale=1./255,`
+     
+     ` rescale=1./255,`
 
-     `  shear_range=0.2,`
+     ` shear_range=0.2,`
 
-       `zoom_range=0.2,`
+      `zoom_range=0.2,`
 
-       `horizontal_flip=True)`
+      `horizontal_flip=True)`
 
 
 
@@ -140,9 +141,9 @@ Several operations like rescale, shear, zoom, horizontal flip are performed on i
 `test_datagen = ImageDataGenerator(rescale=1./255)`
 
 `training_set = train_datagen.flow_from_directory('dataset/training_set',`
-                                                    target_size=(64, 64),
-                                                    batch_size=32,
-                                                    class_mode='categorical')
+                                                    `target_size=(64, 64),`
+                                                    `batch_size=32,`
+                                                    `class_mode='categorical')`
 
 test_set = test_datagen.flow_from_directory('dataset/test_set',
                                             target_size=(64, 64),
