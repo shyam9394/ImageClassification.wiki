@@ -42,5 +42,28 @@ The keras library needs to be installed in order to import classes from it.
 
 Sequential class is used to initialize the Convolution Neural Network.
 
+`from keras.layers import Convolution2D`
+
+Convolution2D class creates Convolutional Layers from the images
+
+`from keras.layers import MaxPooling2D`
+
+MaxPooling 2D class creates pools from the Convolution Layer
+
+`from keras.layers import Flatten`
+
+The Flatten class flattens the pooled values into a single vector, that serves as input for the Neural Network.
+
+`from keras.layers import Dense`
+
+Dense function creates a fully connected Neural Network.
+
+`from keras.preprocessing.image import ImageDataGenerator`
+
+The ImageDataGenrator class from keras.preprocessing.image library performs several operations on images.
+
+`from keras.preprocessing import image as img`
+
+This class is used for testing the classification on a new image.
 
 
