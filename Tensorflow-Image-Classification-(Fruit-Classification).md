@@ -36,11 +36,11 @@ There are several layers in CNN that include Convolution layer, Pooling layer, F
 ## Implementation
 
 ### Importing necessary libraries
+The keras library needs to be installed in order to import classes from it.
 
-`from keras.models import Sequential
-from keras.layers import Convolution2D
-from keras.layers import MaxPooling2D
-from keras.layers import Flatten
-from keras.layers import Dense
-`
+`from keras.models import Sequential`
+
+Sequential class is used to initialize the Convolution Neural Network.
+
+
 
