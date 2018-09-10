@@ -83,7 +83,7 @@ This Initializes an object classifier using the Sequential class. The Sequential
 
 `classifier.add(Convolution2D(32,3,3,input_shape=(64,64,3),activation='relu'))`
 
-Using data of all the pixels of an image is computationally expensive, so we are using convolutional layer to reduce input features. The size of convolution layer is 32
+Using data of all the pixels of an image is computationally expensive, so we are using convolutional layer to reduce input features. (32,3,3) represent number of convolution filters, number of rows in each convolution kernel and number of columns in each convolution kernel. input_shape = (64,64,3) represent height,width and depth of input image. The activation function used is 'relu' (rectifier).
 
 ![](https://i.stack.imgur.com/I7DBr.gif)
 
