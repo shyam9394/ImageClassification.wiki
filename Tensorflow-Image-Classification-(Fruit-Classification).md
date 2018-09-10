@@ -254,6 +254,8 @@ For instance, if value of result[0,4] = 1, the value corresponds to the 5th frui
 
 `else: fruit = 'Strawberry'`
 
+![](https://drive.google.com/file/d/1DLn5atsSnEoTuNGpNF8V0VD0MV_Sq1G6/view?usp=sharing)
+
 
 ### Saving the trained model
 
