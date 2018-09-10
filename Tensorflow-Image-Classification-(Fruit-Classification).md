@@ -109,6 +109,7 @@ The flatten class is used to convert the maxpool layer to a single-dimensional v
 #### Step 6:
 
 `classifier.add(Dense(output_dim=128, activation = 'relu'))`
+
 `classifier.add(Dense(output_dim=15, activation = 'softmax'))`
 
 A fully connected Convolutional Neural Network is now created. SInce the number of dimensions in the input layer is unknown, an adequate value for output_dim is used. The final layer has output_dim as 15 which corresponds to 15 different outcomes of the Neural Network. And the activation function used is softmax.
@@ -119,4 +120,38 @@ A fully connected Convolutional Neural Network is now created. SInce the number 
 
 The complete neural network is now compiled. loss = categorical_crossentropy is used since there are more than two outcomes. And we are evaluating the performance based on accuracy.
 
+### Fitting Convolutional Neural Network to Images
+
+`from keras.preprocessing.image import ImageDataGenerator`
+
+`train_datagen = ImageDataGenerator(`
+      `rescale=1./255,`
+
+     `  shear_range=0.2,`
+
+       `zoom_range=0.2,`
+
+       `horizontal_flip=True)`
+
+
+
+Several operations like rescale, shear, zoom, horizontal flip are performed on images. This eases the classification of images.
+
+`test_datagen = ImageDataGenerator(rescale=1./255)`
+
+`training_set = train_datagen.flow_from_directory('dataset/training_set',`
+                                                    target_size=(64, 64),
+                                                    batch_size=32,
+                                                    class_mode='categorical')
+
+test_set = test_datagen.flow_from_directory('dataset/test_set',
+                                            target_size=(64, 64),
+                                            batch_size=32,
+                                            class_mode='categorical')
+
+classifier.fit_generator(training_set,
+                            steps_per_epoch=7247,
+                            epochs=5,
+                            validation_data=test_set,
+                            validation_steps=4364)
 
