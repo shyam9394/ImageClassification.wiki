@@ -4,6 +4,8 @@
 ## Overview
 This is a Deep Neural Network that classifies 15 different kinds of fruit by using Keras and Tensorflow. 
 
+![](https://www.livemint.com/rf/Image-621x414/LiveMint/Period2/2017/10/31/Photos/Processed/fruits-kFLF--621x414@LiveMint.jpg)
+
 The following are the different kinds of fruit that are classified by this Neural Network.
 1. Apple
 1. Avocado
@@ -93,6 +95,8 @@ Using data of all the pixels of an image is computationally expensive, so we are
 
 Using maxpooling further reduces the features. pool_size = (2,2) represent sliding a 2x2 filter over the previous layer, taking a maximum of 4 values.
 
+![](http://ufldl.stanford.edu/wiki/images/0/08/Pooling_schematic.gif)
+
 #### Step 4:
 
 `classifier.add(Convolution2D(32,3,3,activation='relu'))`
@@ -172,11 +176,17 @@ contain images of different fruits in separate folders. Target size is nothing b
 
 
 
-classifier.fit_generator(training_set,
-                            steps_per_epoch=7247,
-                            epochs=5,
-                            validation_data=test_set,
-                            validation_steps=4364)
+`classifier.fit_generator(training_set,`
+
+`steps_per_epoch=7247,`
+
+`epochs=5,`
+
+`validation_data=test_set,`
+
+`validation_steps=4364)`
+
+There is a total of 7247 images in the training set and 4364 images in the test set. Training a Convolution Neural Network is computationally intensive, hence epochs = 5
 
 
 ### Classifying a new picture
