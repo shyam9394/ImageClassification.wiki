@@ -91,7 +91,7 @@ Using data of all the pixels of an image is computationally expensive, so we are
 
 `classifier.add(MaxPooling2D(pool_size = (2,2)))`
 
-Using maxpooling further reduces the features.
+Using maxpooling further reduces the features. pool_size = (2,2) represent sliding a 2x2 filter over the previous layer, taking a maximum of 4 values.
 
 #### Step 4:
 
@@ -111,12 +111,12 @@ The flatten class is used to convert the maxpool layer to a single-dimensional v
 `classifier.add(Dense(output_dim=128, activation = 'relu'))`
 `classifier.add(Dense(output_dim=15, activation = 'softmax'))`
 
-A fully connected Convolutional Neural Network is now created.
+A fully connected Convolutional Neural Network is now created. SInce the number of dimensions in the input layer is unknown, an adequate value for output_dim is used. The final layer has output_dim as 15 which corresponds to 15 different outcomes of the Neural Network. And the activation function used is softmax.
 
 #### Step 7:
 
 `classifier.compile(optimizer = 'adam', loss = 'categorical_crossentropy',metrics = ['accuracy'])`
 
-The complete neural network is now compiled
+The complete neural network is now compiled. loss = categorical_crossentropy is used since there are more than two outcomes. And we are evaluating the performance based on accuracy.
 
 
