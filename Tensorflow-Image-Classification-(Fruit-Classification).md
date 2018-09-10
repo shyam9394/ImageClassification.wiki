@@ -11,9 +11,6 @@ The following are the different kinds of fruit that are classified by this Neura
 1. Cherry
 1. Dates
 1. Guava
-1. Kiwi
-1. Lemon
-1. Lychee
 1. Mango
 1. Mulberry
 1. Orange
@@ -22,9 +19,8 @@ The following are the different kinds of fruit that are classified by this Neura
 1. Pineapple
 1. Plum
 1. Pomegranate
-1. Raspberry
 1. Strawberry
-1. Walnut
+
 
 ## Convolutional Neural Network (CNN)
 Convolutional Neural Network is a branch of Machine Learning,  most commonly used to analyze and predict visual imagery. 
@@ -65,5 +61,34 @@ The ImageDataGenrator class from keras.preprocessing.image library performs seve
 `from keras.preprocessing import image as img`
 
 This class is used for testing the classification on a new image.
+
+`from keras.models import load_model`
+
+This class is used to save trained model
+
+`import numpy as np`
+
+numpy is used process arrays
+
+
+### Building CNN
+
+#### Step 1:
+
+`classifier = Sequential()`
+
+This Initializes an object classifier using the Sequential class. The Sequential class also initializes the neural network.
+
+### Step 2:
+
+`classifier.add(Convolution2D(32,3,3,input_shape=(64,64,3),activation='relu'))`
+
+Using data of all the pixels of an image is computationally expensive, so we are using convolutional layer to reduce input features.
+
+![](https://i.stack.imgur.com/I7DBr.gif)
+
+###Step 3:
+
+
 
 
