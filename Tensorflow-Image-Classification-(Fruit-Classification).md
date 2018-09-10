@@ -28,6 +28,19 @@ The following are the different kinds of fruit that are classified by this Neura
 
 ## Convolutional Neural Network (CNN)
 Convolutional Neural Network is a branch of Machine Learning,  most commonly used to analyze and predict visual imagery. 
-There are several layers in CNN that includes Convoultion layer, Ma
+There are several layers in CNN that include Convolution layer, Pooling layer, Flatten layer, Fully Connected layer. The fully connected layer classifies the fruit.
 
-![](https://www.google.co.in/url?sa=i&rct=j&q=&esrc=s&source=images&cd=&cad=rja&uact=8&ved=2ahUKEwjv2Ima6a_dAhVBpY8KHcAgCmoQjRx6BAgBEAU&url=http%3A%2F%2Fwww.mdpi.com%2F1099-4300%2F19%2F6%2F242&psig=AOvVaw1tXGrXBvsIgn8QwXjHQZ4G&ust=1536647777844901)
+![](https://cdn-images-1.medium.com/max/1000/1*NQQiyYqJJj4PSYAeWvxutg.png)
+
+
+## Implementation
+
+### Importing necessary libraries
+
+`from keras.models import Sequential
+from keras.layers import Convolution2D
+from keras.layers import MaxPooling2D
+from keras.layers import Flatten
+from keras.layers import Dense
+`
+
