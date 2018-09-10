@@ -79,32 +79,44 @@ numpy is used process arrays
 
 This Initializes an object classifier using the Sequential class. The Sequential class also initializes the neural network.
 
-### Step 2:
+#### Step 2:
 
 `classifier.add(Convolution2D(32,3,3,input_shape=(64,64,3),activation='relu'))`
 
-Using data of all the pixels of an image is computationally expensive, so we are using convolutional layer to reduce input features.
+Using data of all the pixels of an image is computationally expensive, so we are using convolutional layer to reduce input features. The size of convolution layer is 32
 
 ![](https://i.stack.imgur.com/I7DBr.gif)
 
-###Step 3:
+#### Step 3:
 
 `classifier.add(MaxPooling2D(pool_size = (2,2)))`
 
 Using maxpooling further reduces the features.
 
-###Step 4:
+#### Step 4:
 
 `classifier.add(Convolution2D(32,3,3,activation='relu'))`
 `classifier.add(MaxPooling2D(pool_size = (2,2)))`
 
 We are performing using Convolution layer and Maxpooling layer for the second time. This is called deep learning.
 
-### Step 5:
+#### Step 5:
 
 `classifier.add(Flatten())`
 
 The flatten class is used to convert the maxpool layer to a single-dimensional vector that is passed as input to the fully connected Neural Network.
 
+#### Step 6:
+
+`classifier.add(Dense(output_dim=128, activation = 'relu'))`
+`classifier.add(Dense(output_dim=15, activation = 'softmax'))`
+
+A fully connected Convolutional Neural Network is now created.
+
+#### Step 7:
+
+`classifier.compile(optimizer = 'adam', loss = 'categorical_crossentropy',metrics = ['accuracy'])`
+
+The complete neural network is now compiled
 
 
