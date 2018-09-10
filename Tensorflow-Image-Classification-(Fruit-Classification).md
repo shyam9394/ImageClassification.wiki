@@ -96,6 +96,7 @@ Using maxpooling further reduces the features. pool_size = (2,2) represent slidi
 #### Step 4:
 
 `classifier.add(Convolution2D(32,3,3,activation='relu'))`
+
 `classifier.add(MaxPooling2D(pool_size = (2,2)))`
 
 We are performing using Convolution layer and Maxpooling layer for the second time. This is called deep learning.
@@ -123,27 +124,53 @@ The complete neural network is now compiled. loss = categorical_crossentropy is 
 ### Fitting Convolutional Neural Network to Images
 
 `train_datagen = ImageDataGenerator(`
+
+`rescale=1./255,`
+
+`shear_range=0.2,`
+ 
+`zoom_range=0.2,`
      
- `    rescale=1./255,`
-     `shear_range=0.2,`
-     `zoom_range=0.2,`
-     `horizontal_flip=True)`
+`horizontal_flip=True)`
 
 
 
 Several operations like rescale, shear, zoom, horizontal flip are performed on images. This eases the classification of images.
 
+
+
+
 `test_datagen = ImageDataGenerator(rescale=1./255)`
 
-training_set = train_datagen.flow_from_directory('dataset/training_set',
-                                                    target_size=(64, 64),
-                                                    batch_size=32,`
-                                                    class_mode='categorical')
+`training_set = train_datagen.flow_from_directory('dataset/training_set',`
+                                                    
+`target_size=(64, 64),`
+                                                    
+`batch_size=32,``
+                                                    
+`class_mode='categorical')`
 
-test_set = test_datagen.flow_from_directory('dataset/test_set',
-                                            target_size=(64, 64),
-                                            batch_size=32,
-                                            class_mode='categorical')
+
+
+Directory for training set, target size, batch size and class mode are mentioned here. Tensorflow expects training set to 
+contain images of different fruits in separate folders. Target size is nothing but the size of input images.
+
+
+
+`test_set = test_datagen.flow_from_directory('dataset/test_set',`
+
+`target_size=(64, 64),`
+
+`batch_size=32,`
+
+`class_mode='categorical')`
+
+
+
+Directory for test set, target size, batch size and class mode are mentioned here. Tensorflow expects test set to 
+contain images of different fruits in separate folders. Target size is nothing but the size of input images.
+
+
 
 classifier.fit_generator(training_set,
                             steps_per_epoch=7247,
@@ -154,47 +181,75 @@ classifier.fit_generator(training_set,
 
 ### Classifying a new picture
 
-test_image = img.load_img('dataset/new_set/pineapple.jpg',
-                          target_size=(64, 64))
-test_image = img.img_to_array(test_image)
-test_image = np.expand_dims(test_image,axis = 0)
-result = classifier.predict_on_batch(test_image)
+`test_image = img.load_img('dataset/new_set/pineapple.jpg',`
+                          
+`target_size=(64, 64))`
+
+`test_image = img.img_to_array(test_image)`
+
+`test_image = np.expand_dims(test_image,axis = 0)`
+
+`result = classifier.predict_on_batch(test_image)`
 
 
-if result[0,0] == 1:
-    fruit = 'Apple'
-elif result[0,1] == 1:
-     fruit = 'Avocado'
-elif result[0,2] == 1:
-     fruit = 'Banana'
-elif result[0,3] == 1:
-     fruit = 'Cherry'
-elif result[0,4] == 1:
-     fruit = 'Dates'
-elif result[0,5] == 1:
-     fruit = 'Guava'
-elif result[0,6] == 1:
-     fruit = 'Mango'
-elif result[0,7] == 1:
-     fruit = 'Mulberry'
-elif result[0,8] == 1:
-     fruit = 'Orange'
-elif result[0,9] == 1:
-    fruit = 'Papaya'
-elif result[0,10] == 1:
-    fruit = 'Pear'
-elif result[0,11] == 1:
-    fruit = 'Pineapple'
-elif result[0,12] == 1:
-    fruit = 'Plum'
-elif result[0,13] == 1:
-    fruit = 'Pomegranate'
-else: fruit = 'Strawberry'
+New images can be tested by creating a new folder(new_set) in the root folder that contains training set and test set. The object 'result' is a 1x15 matrix that has binary output (0 or 1). Testing an image in the new_set gives binary value 1 in one of the fifteen columns. The column with value 1 corresponds to that particular fruit. 
+
+For instance, if value of result[0,4] = 1, the value corresponds to the 5th fruit i.e, Dates.
+
+
+### Creating if conditions that gives the name of predicted fruit
+
+
+`if result[0,0] == 1:`
+    `fruit = 'Apple'`
+
+`elif result[0,1] == 1:`
+     `fruit = 'Avocado'`
+
+`elif result[0,2] == 1:`
+     `fruit = 'Banana'`
+
+`elif result[0,3] == 1:`
+     `fruit = 'Cherry'`
+
+`elif result[0,4] == 1:`
+     `fruit = 'Dates'`
+
+`elif result[0,5] == 1:`
+     `fruit = 'Guava'`
+
+`elif result[0,6] == 1:`
+     `fruit = 'Mango'`
+
+`elif result[0,7] == 1:`
+     `fruit = 'Mulberry'`
+
+`elif result[0,8] == 1:`
+     `fruit = 'Orange'`
+
+`elif result[0,9] == 1:`
+    `fruit = 'Papaya'`
+
+`elif result[0,10] == 1:`
+    `fruit = 'Pear'`
+
+`elif result[0,11] == 1:`
+    `fruit = 'Pineapple'`
+
+`elif result[0,12] == 1:`
+    `fruit = 'Plum'`
+
+`elif result[0,13] == 1:`
+    `fruit = 'Pomegranate'`
+
+`else: fruit = 'Strawberry'`
+
 
 ### Saving the trained model
 
-classifier.save('CNN.h5')  
 
-model = load_model('CNN.h5')
+`classifier.save('CNN.h5')  `
+
+`model = load_model('CNN.h5')`
 
 
