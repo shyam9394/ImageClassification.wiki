@@ -2,7 +2,7 @@
 
 
 ## Overview
-This is a Deep Neural Network that classifies 20 different kinds of fruit by using Keras and Tensorflow. 
+This is a Deep Neural Network that classifies 15 different kinds of fruit by using Keras and Tensorflow. 
 
 The following are the different kinds of fruit that are classified by this Neural Network.
 1. Apple
@@ -89,6 +89,22 @@ Using data of all the pixels of an image is computationally expensive, so we are
 
 ###Step 3:
 
+`classifier.add(MaxPooling2D(pool_size = (2,2)))`
+
+Using maxpooling further reduces the features.
+
+###Step 4:
+
+`classifier.add(Convolution2D(32,3,3,activation='relu'))`
+`classifier.add(MaxPooling2D(pool_size = (2,2)))`
+
+We are performing using Convolution layer and Maxpooling layer for the second time. This is called deep learning.
+
+### Step 5:
+
+`classifier.add(Flatten())`
+
+The flatten class is used to convert the maxpool layer to a single-dimensional vector that is passed as input to the fully connected Neural Network.
 
 
 
